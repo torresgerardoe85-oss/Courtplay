@@ -54,20 +54,21 @@ function drawCourt(c=ctx,width=W,height=H){
   const sx=width/W,sy=height/H;c.save();c.scale(sx,sy);
   c.fillStyle='#dfb36d';c.fillRect(0,0,W,H);
   for(let i=0;i<22;i++){c.fillStyle=i%2?'rgba(255,255,255,.04)':'rgba(92,55,20,.025)';c.fillRect(i*(W/22),0,W/22,H);}
-  const left=36,right=W-36,top=30,bottom=H-30,cx=500,hoopY=112,laneL=365,laneR=635,ftY=270,threeR=388,cornerL=128,cornerR=872;
+  // Área de tiro libre extendida hacia el arco de tres; solo cambia el dibujo, no las coordenadas guardadas.
+  const left=36,right=W-36,top=30,bottom=H-30,cx=500,hoopY=112,laneL=365,laneR=635,ftY=355,ftRadius=104,threeR=388,cornerL=128,cornerR=872;
   c.strokeStyle='rgba(255,255,255,.98)';c.lineWidth=5;c.lineCap='round';c.lineJoin='round';c.setLineDash([]);
   c.strokeRect(left,top,right-left,bottom-top);
   c.beginPath();c.moveTo(425,72);c.lineTo(575,72);c.stroke();
   c.beginPath();c.arc(cx,hoopY,15,0,Math.PI*2);c.stroke();
   c.strokeRect(laneL,top,laneR-laneL,ftY-top);
-  c.beginPath();c.arc(cx,ftY,88,0,Math.PI);c.stroke();
-  c.save();c.setLineDash([13,12]);c.beginPath();c.arc(cx,ftY,88,Math.PI,Math.PI*2);c.stroke();c.restore();
+  c.beginPath();c.arc(cx,ftY,ftRadius,0,Math.PI);c.stroke();
+  c.save();c.setLineDash([13,12]);c.beginPath();c.arc(cx,ftY,ftRadius,Math.PI,Math.PI*2);c.stroke();c.restore();
   c.beginPath();c.arc(cx,hoopY,62,0,Math.PI);c.stroke();
   const dx=cornerR-cx,dy=Math.sqrt(Math.max(0,threeR*threeR-dx*dx)),joinY=hoopY+dy;
   const aR=Math.atan2(joinY-hoopY,cornerR-cx),aL=Math.atan2(joinY-hoopY,cornerL-cx);
   c.beginPath();c.moveTo(cornerL,top);c.lineTo(cornerL,joinY);c.moveTo(cornerR,top);c.lineTo(cornerR,joinY);c.stroke();
   c.beginPath();c.arc(cx,hoopY,threeR,aR,aL);c.stroke();
-  [148,190,232].forEach(y=>{c.beginPath();c.moveTo(laneL-17,y);c.lineTo(laneL,y);c.moveTo(laneR,y);c.lineTo(laneR+17,y);c.stroke();});
+  [190,245,300].forEach(y=>{c.beginPath();c.moveTo(laneL-17,y);c.lineTo(laneL,y);c.moveTo(laneR,y);c.lineTo(laneR+17,y);c.stroke();});
   c.restore();
 }
 function pathPoints(l){if(!Array.isArray(l.points)||l.points.length<2)l.points=[{x:300,y:300},{x:500,y:300}];return l.points}
