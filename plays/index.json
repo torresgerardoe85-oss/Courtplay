@@ -1,10 +1,10 @@
 {
-  "version": 55,
+  "version": 56,
   "plays": [
     {
-      "slug": "camisa-video-opcion-5",
-      "name": "CAMISA — C: 5 corta y recibe de 3",
-      "description": "Reconstrucción corregida de Camisa.mp4: posiciones, pantallas, trayectorias, posesión y secuencia. QA final en reproductor pendiente.",
+      "slug": "camisa-corregida-v2-opcion-5",
+      "name": "CAMISA CORREGIDA v2 — C: 3 pasa a 5",
+      "description": "Reconstrucción corregida desde Camisa.mp4: dirección de cortes, pantallas, posesión y timing. Pendiente aprobación visual a 0.5x en CourtPlay.",
       "categories": [
         "flow",
         "stagger",
@@ -13,9 +13,9 @@
       ]
     },
     {
-      "slug": "camisa-video-opcion-4",
-      "name": "CAMISA — B: 3 pase interior a 4",
-      "description": "Reconstrucción corregida de Camisa.mp4: posiciones, pantallas, trayectorias, posesión y secuencia. QA final en reproductor pendiente.",
+      "slug": "camisa-corregida-v2-opcion-4",
+      "name": "CAMISA CORREGIDA v2 — B: 3 pasa a 4",
+      "description": "Reconstrucción corregida desde Camisa.mp4: dirección de cortes, pantallas, posesión y timing. Pendiente aprobación visual a 0.5x en CourtPlay.",
       "categories": [
         "flow",
         "stagger",
@@ -24,9 +24,9 @@
       ]
     },
     {
-      "slug": "camisa-video-opcion-2",
-      "name": "CAMISA — A: 3 kick-out a 2",
-      "description": "Reconstrucción corregida de Camisa.mp4: posiciones, pantallas, trayectorias, posesión y secuencia. QA final en reproductor pendiente.",
+      "slug": "camisa-corregida-v2-opcion-2",
+      "name": "CAMISA CORREGIDA v2 — A: 3 pasa a 2",
+      "description": "Reconstrucción corregida desde Camisa.mp4: dirección de cortes, pantallas, posesión y timing. Pendiente aprobación visual a 0.5x en CourtPlay.",
       "categories": [
         "flow",
         "stagger",
