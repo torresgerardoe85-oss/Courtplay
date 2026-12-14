@@ -123,7 +123,7 @@
     document.getElementById('selectBtn')?.classList.add('active');
     render();
     if(typeof updatePlaybackUI==='function')updatePlaybackUI(0,null,0);
-    const speed=document.getElementById('playbackSpeed');if(speed)speed.value='0.5';
+    const speed=document.getElementById('playbackSpeed');if(speed){speed.value='0.5';speed.dispatchEvent(new Event('change',{bubbles:true}));}
     status('Jugada importada para revisión a 0.5×. Aún no está guardada ni aprobada.');
     return true;
   }
