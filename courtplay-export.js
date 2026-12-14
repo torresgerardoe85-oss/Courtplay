@@ -454,8 +454,9 @@ function buildPlaybackPlan(){
   });
   return{segments,total:cursor,finalScene};
 }
-const PLAYBACK_RATE=.85;
+let PLAYBACK_RATE=1;
 const playbackSeek=document.getElementById('playbackSeek');
+const playbackSpeedEl=document.getElementById('playbackSpeed');
 const playbackTimeEl=document.getElementById('playbackTime');
 const playbackPhaseEl=document.getElementById('playbackPhase');
 const playbackPlayBtn=document.getElementById('playbackPlayBtn');
@@ -525,7 +526,7 @@ function startPlayback(){
   if(!plan.total)return;
   if(playbackPosition>=plan.total-.01)playbackPosition=0;
   playing=true;playbackAnchorPosition=playbackPosition;playbackAnchorTime=performance.now();
-  updatePlaybackButtons();setStatus('Reproduciendo a 0.85x con ritmo natural protegido. Usa la barra, −1 s o +1 s para revisar cualquier momento.');
+  updatePlaybackButtons();setStatus('Reproduciendo a '+PLAYBACK_RATE+'×. Revisa 1×, 0.75× y 0.5× antes de aprobar una jugada.');
   playbackRaf=requestAnimationFrame(playbackTick);
 }
 function togglePlayback(){
@@ -554,6 +555,7 @@ async function animateCanvas(target,exportMode=false){
     target(pack.scene,seg.phaseIndex,pack.actions,1);
   }
 }
+playbackSpeedEl?.addEventListener('change',()=>{PLAYBACK_RATE=Number(playbackSpeedEl.value)||1;if(playing)pausePlayback();setStatus('Velocidad de revisión: '+PLAYBACK_RATE+'×.');});
 playBtn.addEventListener('click',togglePlayback);
 playbackPlayBtn?.addEventListener('click',togglePlayback);
 seekBackBtn?.addEventListener('click',()=>seekPlayback(playbackPosition-1));
@@ -589,7 +591,7 @@ videoBtn.addEventListener('click',async()=>{
 });
 if('serviceWorker'in navigator)window.addEventListener('load',async()=>{
   try{
-    const reg=await navigator.serviceWorker.register('./sw.js?v=96');
+    const reg=await navigator.serviceWorker.register('./sw.js?v=97');
     await reg.update();
   }catch(e){}
 });
