@@ -1,10 +1,10 @@
 {
-  "version": 54,
+  "version": 55,
   "plays": [
     {
       "slug": "camisa-video-opcion-5",
-      "name": "CAMISA — Opción C: roll/corte de 5",
-      "description": "5 corta al aro DESPUÉS de que 3 usa la pantalla; 3 entrega el pase solamente cuando 5 crea la ventana. Reconstrucción editable de Camisa.mp4; validación visual final pendiente.",
+      "name": "CAMISA — C: 5 corta y recibe de 3",
+      "description": "Reconstrucción corregida de Camisa.mp4: posiciones, pantallas, trayectorias, posesión y secuencia. QA final en reproductor pendiente.",
       "categories": [
         "flow",
         "stagger",
@@ -14,8 +14,8 @@
     },
     {
       "slug": "camisa-video-opcion-4",
-      "name": "CAMISA — Opción B: pase interior de 3 a 4",
-      "description": "3 encuentra el seal de 4 a la izquierda del aro. Reconstrucción editable de Camisa.mp4; validación visual final pendiente.",
+      "name": "CAMISA — B: 3 pase interior a 4",
+      "description": "Reconstrucción corregida de Camisa.mp4: posiciones, pantallas, trayectorias, posesión y secuencia. QA final en reproductor pendiente.",
       "categories": [
         "flow",
         "stagger",
@@ -25,8 +25,8 @@
     },
     {
       "slug": "camisa-video-opcion-2",
-      "name": "CAMISA — Opción A: pase de 3 a 2",
-      "description": "3 crea ventaja en la pintura y hace kick-out a 2, abierto en el ala izquierda. Reconstrucción editable de Camisa.mp4; validación visual final pendiente.",
+      "name": "CAMISA — A: 3 kick-out a 2",
+      "description": "Reconstrucción corregida de Camisa.mp4: posiciones, pantallas, trayectorias, posesión y secuencia. QA final en reproductor pendiente.",
       "categories": [
         "flow",
         "stagger",
