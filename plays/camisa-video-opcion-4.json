@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "name": "CAMISA — Opción B: pase interior de 3 a 4",
-  "description": "3 encuentra el seal de 4 a la izquierda del aro. Reconstrucción técnica desde Camisa.mp4: los tiempos de juego son reinterpretados y los pases finales son rutas alternativas, nunca una misma posesión.",
+  "name": "CAMISA — B: 3 pase interior a 4",
+  "description": "Camisa.mp4: 1 utiliza pantalla de 4 y abre, 3 pasa a 1, 3 sale por stagger de 4 y 5 hacia derecha, 1 dribla y pasa a 3, 4 libera a 1, 2 levanta, 5 pone PnR, 3 ataca el centro y decide. Reconstrucción corregida de video, pendiente QA 0.5x en CourtPlay real.",
   "source": {
     "type": "user-video",
     "fileName": "Camisa.mp4",
     "durationSeconds": 26.7,
-    "conversionMethod": "manual technical reconstruction; NOT automatic video import",
-    "reviewStatus": "Validación de continuidad y simulación visual a 0.5x; pendiente QA en el reproductor CourtPlay"
+    "conversionMethod": "manual basketball reconstruction + timing dependencies",
+    "reviewStatus": "reconstruction and independent slow motion reviewed; native CourtPlay QA pending"
   },
   "categories": [
     "flow",
@@ -24,41 +24,41 @@
           "key": "o1",
           "label": "1",
           "team": "offense",
-          "x": 310,
-          "y": 135
+          "x": 312,
+          "y": 129
         },
         {
           "key": "o2",
           "label": "2",
           "team": "offense",
-          "x": 65,
-          "y": 80
+          "x": 64,
+          "y": 84
         },
         {
           "key": "o3",
           "label": "3",
           "team": "offense",
-          "x": 4,
-          "y": 500
+          "x": -8,
+          "y": 492
         },
         {
           "key": "o4",
           "label": "4",
           "team": "offense",
-          "x": 344,
-          "y": 472
+          "x": 347,
+          "y": 378
         },
         {
           "key": "o5",
           "label": "5",
           "team": "offense",
           "x": 670,
-          "y": 465
+          "y": 440
         }
       ],
       "ball": {
-        "x": 38,
-        "y": 504,
+        "x": 26,
+        "y": 496,
         "owner": "o3"
       },
       "lines": [
@@ -73,18 +73,67 @@
           "color": "#f97316",
           "points": [
             {
-              "x": 344,
-              "y": 472
+              "x": 347,
+              "y": 378
             },
             {
-              "x": 346,
-              "y": 472
+              "x": 347,
+              "y": 379
             }
           ],
-          "screenAngle": 90,
-          "screenAngleLocked": true,
-          "timingWeight": 0.9
+          "screenAngle": 0,
+          "screenAngleLocked": true
+        }
+      ],
+      "caption": "4 establece pantalla para el corte inicial de 1. La espera forma parte del timing.",
+      "seconds": 0.7
+    },
+    {
+      "phaseStartVersion": 26,
+      "phaseOwnershipVersion": 26,
+      "players": [
+        {
+          "key": "o1",
+          "label": "1",
+          "team": "offense",
+          "x": 312,
+          "y": 129
         },
+        {
+          "key": "o2",
+          "label": "2",
+          "team": "offense",
+          "x": 64,
+          "y": 84
+        },
+        {
+          "key": "o3",
+          "label": "3",
+          "team": "offense",
+          "x": -8,
+          "y": 492
+        },
+        {
+          "key": "o4",
+          "label": "4",
+          "team": "offense",
+          "x": 347,
+          "y": 379
+        },
+        {
+          "key": "o5",
+          "label": "5",
+          "team": "offense",
+          "x": 670,
+          "y": 440
+        }
+      ],
+      "ball": {
+        "x": 26,
+        "y": 496,
+        "owner": "o3"
+      },
+      "lines": [
         {
           "type": "move",
           "sourceKey": "o1",
@@ -96,31 +145,31 @@
           "color": "#172033",
           "points": [
             {
-              "x": 310,
-              "y": 135
+              "x": 312,
+              "y": 129
             },
             {
-              "x": 320,
-              "y": 265
+              "x": 375,
+              "y": 255
             },
             {
-              "x": 426,
-              "y": 447
+              "x": 409,
+              "y": 385
             },
             {
-              "x": 424,
-              "y": 540
+              "x": 395,
+              "y": 516
             },
             {
-              "x": 400,
-              "y": 690
+              "x": 352,
+              "y": 682
             }
           ],
-          "timingWeight": 1.8
+          "timingWeight": 2.7
         }
       ],
-      "caption": "CAMISA: 3 posee el balón. 4 establece el ángulo; 1 libera el interior y sale a recibir arriba. 3 espera el final del corte.",
-      "seconds": 2.25
+      "caption": "1 corta desde interior izquierdo a perímetro frontal, usando 4 por fuera sin atravesarlo.",
+      "seconds": 2.6
     },
     {
       "phaseStartVersion": 26,
@@ -130,41 +179,41 @@
           "key": "o1",
           "label": "1",
           "team": "offense",
-          "x": 400,
-          "y": 690
+          "x": 352,
+          "y": 682
         },
         {
           "key": "o2",
           "label": "2",
           "team": "offense",
-          "x": 65,
-          "y": 80
+          "x": 64,
+          "y": 84
         },
         {
           "key": "o3",
           "label": "3",
           "team": "offense",
-          "x": 4,
-          "y": 500
+          "x": -8,
+          "y": 492
         },
         {
           "key": "o4",
           "label": "4",
           "team": "offense",
-          "x": 346,
-          "y": 472
+          "x": 347,
+          "y": 379
         },
         {
           "key": "o5",
           "label": "5",
           "team": "offense",
           "x": 670,
-          "y": 465
+          "y": 440
         }
       ],
       "ball": {
-        "x": 38,
-        "y": 504,
+        "x": 26,
+        "y": 496,
         "owner": "o3"
       },
       "lines": [
@@ -179,22 +228,22 @@
           "color": "#2563eb",
           "points": [
             {
-              "x": 4,
-              "y": 500
+              "x": -8,
+              "y": 492
             },
             {
-              "x": 190,
-              "y": 580
+              "x": 195,
+              "y": 615
             },
             {
-              "x": 400,
-              "y": 690
+              "x": 352,
+              "y": 682
             }
           ]
         }
       ],
-      "caption": "3 pasa a 1 solo cuando 1 llega a su posición de recepción.",
-      "seconds": 0.9
+      "caption": "3 pasa a 1 desde banda izquierda: balón pasa a 1 solo al recibir.",
+      "seconds": 1
     },
     {
       "phaseStartVersion": 26,
@@ -204,44 +253,66 @@
           "key": "o1",
           "label": "1",
           "team": "offense",
-          "x": 400,
-          "y": 690
+          "x": 352,
+          "y": 682
         },
         {
           "key": "o2",
           "label": "2",
           "team": "offense",
-          "x": 65,
-          "y": 80
+          "x": 64,
+          "y": 84
         },
         {
           "key": "o3",
           "label": "3",
           "team": "offense",
-          "x": 4,
-          "y": 500
+          "x": -8,
+          "y": 492
         },
         {
           "key": "o4",
           "label": "4",
           "team": "offense",
-          "x": 346,
-          "y": 472
+          "x": 347,
+          "y": 379
         },
         {
           "key": "o5",
           "label": "5",
           "team": "offense",
           "x": 670,
-          "y": 465
+          "y": 440
         }
       ],
       "ball": {
-        "x": 434,
-        "y": 694,
+        "x": 386,
+        "y": 686,
         "owner": "o1"
       },
       "lines": [
+        {
+          "type": "screen",
+          "sourceKey": "o4",
+          "targetKey": null,
+          "sourceDetached": false,
+          "manualCurve": true,
+          "isOption": false,
+          "simultaneousGroup": "screens_45",
+          "color": "#f97316",
+          "points": [
+            {
+              "x": 347,
+              "y": 379
+            },
+            {
+              "x": 353,
+              "y": 427
+            }
+          ],
+          "screenAngle": 90,
+          "screenAngleLocked": true
+        },
         {
           "type": "screen",
           "sourceKey": "o5",
@@ -249,21 +320,71 @@
           "sourceDetached": false,
           "manualCurve": true,
           "isOption": false,
-          "simultaneousGroup": null,
+          "simultaneousGroup": "screens_45",
           "color": "#f97316",
           "points": [
             {
               "x": 670,
-              "y": 465
+              "y": 440
             },
             {
-              "x": 672,
-              "y": 465
+              "x": 670,
+              "y": 432
             }
           ],
           "screenAngle": 90,
           "screenAngleLocked": true
+        }
+      ],
+      "caption": "Stagger: 4 y 5 llegan y ESTABLECEN sus dos pantallas antes de que 3 las utilice.",
+      "seconds": 1.2
+    },
+    {
+      "phaseStartVersion": 26,
+      "phaseOwnershipVersion": 26,
+      "players": [
+        {
+          "key": "o1",
+          "label": "1",
+          "team": "offense",
+          "x": 352,
+          "y": 682
         },
+        {
+          "key": "o2",
+          "label": "2",
+          "team": "offense",
+          "x": 64,
+          "y": 84
+        },
+        {
+          "key": "o3",
+          "label": "3",
+          "team": "offense",
+          "x": -8,
+          "y": 492
+        },
+        {
+          "key": "o4",
+          "label": "4",
+          "team": "offense",
+          "x": 353,
+          "y": 427
+        },
+        {
+          "key": "o5",
+          "label": "5",
+          "team": "offense",
+          "x": 670,
+          "y": 432
+        }
+      ],
+      "ball": {
+        "x": 386,
+        "y": 686,
+        "owner": "o1"
+      },
+      "lines": [
         {
           "type": "move",
           "sourceKey": "o3",
@@ -275,35 +396,35 @@
           "color": "#172033",
           "points": [
             {
-              "x": 4,
-              "y": 500
+              "x": -8,
+              "y": 492
             },
             {
-              "x": 170,
-              "y": 535
+              "x": 160,
+              "y": 493
             },
             {
-              "x": 345,
-              "y": 535
+              "x": 340,
+              "y": 494
             },
             {
-              "x": 515,
-              "y": 537
+              "x": 510,
+              "y": 494
             },
             {
-              "x": 672,
-              "y": 535
+              "x": 675,
+              "y": 493
             },
             {
-              "x": 790,
-              "y": 485
+              "x": 791,
+              "y": 480
             }
           ],
-          "timingWeight": 2.6
+          "timingWeight": 3.1
         }
       ],
-      "caption": "5 establece la segunda pantalla del stagger. 4 ya está establecido; 3 corta del lado izquierdo al derecho pasando por FUERA de ambos: hombro con cadera, lado de media cancha.",
-      "seconds": 3
+      "caption": "3 utiliza stagger 4→5 yendo de izquierda a DERECHA por la parte de media cancha, hombro con cadera.",
+      "seconds": 3.3
     },
     {
       "phaseStartVersion": 26,
@@ -313,41 +434,163 @@
           "key": "o1",
           "label": "1",
           "team": "offense",
-          "x": 400,
-          "y": 690
+          "x": 352,
+          "y": 682
         },
         {
           "key": "o2",
           "label": "2",
           "team": "offense",
-          "x": 65,
-          "y": 80
+          "x": 64,
+          "y": 84
         },
         {
           "key": "o3",
           "label": "3",
           "team": "offense",
-          "x": 790,
-          "y": 485
+          "x": 791,
+          "y": 480
         },
         {
           "key": "o4",
           "label": "4",
           "team": "offense",
-          "x": 346,
-          "y": 472
+          "x": 353,
+          "y": 427
         },
         {
           "key": "o5",
           "label": "5",
           "team": "offense",
-          "x": 672,
-          "y": 465
+          "x": 670,
+          "y": 432
         }
       ],
       "ball": {
-        "x": 434,
-        "y": 694,
+        "x": 386,
+        "y": 686,
+        "owner": "o1"
+      },
+      "lines": [
+        {
+          "type": "dribble",
+          "sourceKey": "o1",
+          "targetKey": null,
+          "sourceDetached": false,
+          "manualCurve": true,
+          "isOption": false,
+          "simultaneousGroup": "reposition",
+          "color": "#172033",
+          "points": [
+            {
+              "x": 352,
+              "y": 682
+            },
+            {
+              "x": 395,
+              "y": 667
+            },
+            {
+              "x": 478,
+              "y": 635
+            }
+          ]
+        },
+        {
+          "type": "move",
+          "sourceKey": "o4",
+          "targetKey": null,
+          "sourceDetached": false,
+          "manualCurve": true,
+          "isOption": false,
+          "simultaneousGroup": "reposition",
+          "color": "#172033",
+          "points": [
+            {
+              "x": 353,
+              "y": 427
+            },
+            {
+              "x": 323,
+              "y": 455
+            },
+            {
+              "x": 305,
+              "y": 465
+            }
+          ]
+        },
+        {
+          "type": "move",
+          "sourceKey": "o5",
+          "targetKey": null,
+          "sourceDetached": false,
+          "manualCurve": true,
+          "isOption": false,
+          "simultaneousGroup": "reposition",
+          "color": "#172033",
+          "points": [
+            {
+              "x": 670,
+              "y": 432
+            },
+            {
+              "x": 705,
+              "y": 416
+            },
+            {
+              "x": 728,
+              "y": 416
+            }
+          ]
+        }
+      ],
+      "caption": "Solo después de salir 3 del stagger, 1 dribla y 4/5 se recolocan para la siguiente acción.",
+      "seconds": 1.2
+    },
+    {
+      "phaseStartVersion": 26,
+      "phaseOwnershipVersion": 26,
+      "players": [
+        {
+          "key": "o1",
+          "label": "1",
+          "team": "offense",
+          "x": 478,
+          "y": 635
+        },
+        {
+          "key": "o2",
+          "label": "2",
+          "team": "offense",
+          "x": 64,
+          "y": 84
+        },
+        {
+          "key": "o3",
+          "label": "3",
+          "team": "offense",
+          "x": 791,
+          "y": 480
+        },
+        {
+          "key": "o4",
+          "label": "4",
+          "team": "offense",
+          "x": 305,
+          "y": 465
+        },
+        {
+          "key": "o5",
+          "label": "5",
+          "team": "offense",
+          "x": 728,
+          "y": 416
+        }
+      ],
+      "ball": {
+        "x": 512,
+        "y": 639,
         "owner": "o1"
       },
       "lines": [
@@ -362,22 +605,22 @@
           "color": "#2563eb",
           "points": [
             {
-              "x": 400,
-              "y": 690
+              "x": 478,
+              "y": 635
             },
             {
-              "x": 595,
-              "y": 590
+              "x": 635,
+              "y": 560
             },
             {
-              "x": 790,
-              "y": 485
+              "x": 791,
+              "y": 480
             }
           ]
         }
       ],
-      "caption": "1 encuentra a 3 abierto en el ala derecha después del stagger. El balón viaja de 1 a 3 y cambia posesión al recibir.",
-      "seconds": 0.95
+      "caption": "1 entrega pase al ala derecha a 3; 3 recibe y queda como dueño de balón.",
+      "seconds": 0.8
     },
     {
       "phaseStartVersion": 26,
@@ -387,41 +630,41 @@
           "key": "o1",
           "label": "1",
           "team": "offense",
-          "x": 400,
-          "y": 690
+          "x": 478,
+          "y": 635
         },
         {
           "key": "o2",
           "label": "2",
           "team": "offense",
-          "x": 65,
-          "y": 80
+          "x": 64,
+          "y": 84
         },
         {
           "key": "o3",
           "label": "3",
           "team": "offense",
-          "x": 790,
-          "y": 485
+          "x": 791,
+          "y": 480
         },
         {
           "key": "o4",
           "label": "4",
           "team": "offense",
-          "x": 346,
-          "y": 472
+          "x": 305,
+          "y": 465
         },
         {
           "key": "o5",
           "label": "5",
           "team": "offense",
-          "x": 672,
-          "y": 465
+          "x": 728,
+          "y": 416
         }
       ],
       "ball": {
-        "x": 824,
-        "y": 489,
+        "x": 825,
+        "y": 484,
         "owner": "o3"
       },
       "lines": [
@@ -436,17 +679,71 @@
           "color": "#f97316",
           "points": [
             {
-              "x": 346,
-              "y": 472
+              "x": 305,
+              "y": 465
             },
             {
-              "x": 348,
-              "y": 472
+              "x": 262,
+              "y": 403
+            },
+            {
+              "x": 205,
+              "y": 335
             }
           ],
           "screenAngle": 135,
           "screenAngleLocked": true
+        }
+      ],
+      "caption": "4 se aproxima y establece pantalla diagonal para 1; 1 espera.",
+      "seconds": 1.6
+    },
+    {
+      "phaseStartVersion": 26,
+      "phaseOwnershipVersion": 26,
+      "players": [
+        {
+          "key": "o1",
+          "label": "1",
+          "team": "offense",
+          "x": 478,
+          "y": 635
         },
+        {
+          "key": "o2",
+          "label": "2",
+          "team": "offense",
+          "x": 64,
+          "y": 84
+        },
+        {
+          "key": "o3",
+          "label": "3",
+          "team": "offense",
+          "x": 791,
+          "y": 480
+        },
+        {
+          "key": "o4",
+          "label": "4",
+          "team": "offense",
+          "x": 205,
+          "y": 335
+        },
+        {
+          "key": "o5",
+          "label": "5",
+          "team": "offense",
+          "x": 728,
+          "y": 416
+        }
+      ],
+      "ball": {
+        "x": 825,
+        "y": 484,
+        "owner": "o3"
+      },
+      "lines": [
         {
           "type": "move",
           "sourceKey": "o1",
@@ -458,138 +755,30 @@
           "color": "#172033",
           "points": [
             {
-              "x": 400,
-              "y": 690
+              "x": 478,
+              "y": 635
             },
             {
-              "x": 424,
-              "y": 560
+              "x": 360,
+              "y": 515
             },
             {
-              "x": 425,
-              "y": 471
+              "x": 302,
+              "y": 385
             },
             {
-              "x": 337,
-              "y": 368
+              "x": 288,
+              "y": 316
             },
             {
-              "x": 175,
-              "y": 280
+              "x": 216,
+              "y": 236
             }
           ],
-          "timingWeight": 1.9
+          "timingWeight": 2
         }
       ],
-      "caption": "Con 3 en posesión, 4 establece un segundo ángulo de pantalla para 1. Después 1 utiliza la pantalla para salir por el costado izquierdo.",
-      "seconds": 2.1
-    },
-    {
-      "phaseStartVersion": 26,
-      "phaseOwnershipVersion": 26,
-      "players": [
-        {
-          "key": "o1",
-          "label": "1",
-          "team": "offense",
-          "x": 175,
-          "y": 280
-        },
-        {
-          "key": "o2",
-          "label": "2",
-          "team": "offense",
-          "x": 65,
-          "y": 80
-        },
-        {
-          "key": "o3",
-          "label": "3",
-          "team": "offense",
-          "x": 790,
-          "y": 485
-        },
-        {
-          "key": "o4",
-          "label": "4",
-          "team": "offense",
-          "x": 348,
-          "y": 472
-        },
-        {
-          "key": "o5",
-          "label": "5",
-          "team": "offense",
-          "x": 672,
-          "y": 465
-        }
-      ],
-      "ball": {
-        "x": 824,
-        "y": 489,
-        "owner": "o3"
-      },
-      "lines": [
-        {
-          "type": "move",
-          "sourceKey": "o2",
-          "targetKey": null,
-          "sourceDetached": false,
-          "manualCurve": true,
-          "isOption": false,
-          "simultaneousGroup": "g_relocate",
-          "color": "#172033",
-          "points": [
-            {
-              "x": 65,
-              "y": 80
-            },
-            {
-              "x": 65,
-              "y": 220
-            },
-            {
-              "x": 105,
-              "y": 380
-            },
-            {
-              "x": 225,
-              "y": 492
-            }
-          ],
-          "timingWeight": 1.45
-        },
-        {
-          "type": "move",
-          "sourceKey": "o4",
-          "targetKey": null,
-          "sourceDetached": false,
-          "manualCurve": true,
-          "isOption": false,
-          "simultaneousGroup": "g_relocate",
-          "color": "#172033",
-          "points": [
-            {
-              "x": 348,
-              "y": 472
-            },
-            {
-              "x": 395,
-              "y": 355
-            },
-            {
-              "x": 412,
-              "y": 245
-            },
-            {
-              "x": 413,
-              "y": 146
-            }
-          ],
-          "timingWeight": 1.55
-        }
-      ],
-      "caption": "El lado débil se reorganiza: 2 sube a la posición de tiro del ala izquierda y 4 sella hacia el interior. 1 espera y no cruza por donde sube 2.",
+      "caption": "1 utiliza pantalla ya establecida de 4 para cortar arriba y a la izquierda, sin atravesar al screener.",
       "seconds": 1.8
     },
     {
@@ -600,44 +789,96 @@
           "key": "o1",
           "label": "1",
           "team": "offense",
-          "x": 175,
-          "y": 280
+          "x": 216,
+          "y": 236
         },
         {
           "key": "o2",
           "label": "2",
           "team": "offense",
-          "x": 225,
-          "y": 492
+          "x": 64,
+          "y": 84
         },
         {
           "key": "o3",
           "label": "3",
           "team": "offense",
-          "x": 790,
-          "y": 485
+          "x": 791,
+          "y": 480
         },
         {
           "key": "o4",
           "label": "4",
           "team": "offense",
-          "x": 413,
-          "y": 146
+          "x": 205,
+          "y": 335
         },
         {
           "key": "o5",
           "label": "5",
           "team": "offense",
-          "x": 672,
-          "y": 465
+          "x": 728,
+          "y": 416
         }
       ],
       "ball": {
-        "x": 824,
-        "y": 489,
+        "x": 825,
+        "y": 484,
         "owner": "o3"
       },
       "lines": [
+        {
+          "type": "move",
+          "sourceKey": "o4",
+          "targetKey": null,
+          "sourceDetached": false,
+          "manualCurve": true,
+          "isOption": false,
+          "simultaneousGroup": "clear_and_lift",
+          "color": "#172033",
+          "points": [
+            {
+              "x": 205,
+              "y": 335
+            },
+            {
+              "x": 175,
+              "y": 245
+            },
+            {
+              "x": 155,
+              "y": 170
+            }
+          ]
+        },
+        {
+          "type": "move",
+          "sourceKey": "o2",
+          "targetKey": null,
+          "sourceDetached": false,
+          "manualCurve": true,
+          "isOption": false,
+          "simultaneousGroup": "clear_and_lift",
+          "color": "#172033",
+          "points": [
+            {
+              "x": 64,
+              "y": 84
+            },
+            {
+              "x": 65,
+              "y": 206
+            },
+            {
+              "x": 96,
+              "y": 341
+            },
+            {
+              "x": 238,
+              "y": 465
+            }
+          ]
+        },
         {
           "type": "move",
           "sourceKey": "o1",
@@ -645,49 +886,26 @@
           "sourceDetached": false,
           "manualCurve": true,
           "isOption": false,
-          "simultaneousGroup": "g_setball",
+          "simultaneousGroup": "clear_and_lift",
           "color": "#172033",
           "points": [
             {
-              "x": 175,
-              "y": 280
+              "x": 216,
+              "y": 236
             },
             {
-              "x": 130,
-              "y": 220
+              "x": 190,
+              "y": 270
             },
             {
-              "x": 66,
-              "y": 142
+              "x": 176,
+              "y": 296
             }
           ]
-        },
-        {
-          "type": "screen",
-          "sourceKey": "o5",
-          "targetKey": null,
-          "sourceDetached": false,
-          "manualCurve": true,
-          "isOption": false,
-          "simultaneousGroup": "g_setball",
-          "color": "#f97316",
-          "points": [
-            {
-              "x": 672,
-              "y": 465
-            },
-            {
-              "x": 710,
-              "y": 441
-            }
-          ],
-          "screenAngle": 145,
-          "screenAngleLocked": true,
-          "timingWeight": 1.15
         }
       ],
-      "caption": "Después del lift de 2, 1 despeja esquina/lado izquierdo y 5 entra al ángulo correcto de screen para 3.",
-      "seconds": 1.5
+      "caption": "4 limpia hacia arriba a la izquierda; 2 levanta desde esquina a ala izquierda; 1 respeta calle separada.",
+      "seconds": 1.4
     },
     {
       "phaseStartVersion": 26,
@@ -697,41 +915,113 @@
           "key": "o1",
           "label": "1",
           "team": "offense",
-          "x": 66,
-          "y": 142
+          "x": 176,
+          "y": 296
         },
         {
           "key": "o2",
           "label": "2",
           "team": "offense",
-          "x": 225,
-          "y": 492
+          "x": 238,
+          "y": 465
         },
         {
           "key": "o3",
           "label": "3",
           "team": "offense",
-          "x": 790,
-          "y": 485
+          "x": 791,
+          "y": 480
         },
         {
           "key": "o4",
           "label": "4",
           "team": "offense",
-          "x": 413,
-          "y": 146
+          "x": 155,
+          "y": 170
         },
         {
           "key": "o5",
           "label": "5",
           "team": "offense",
-          "x": 710,
-          "y": 441
+          "x": 728,
+          "y": 416
         }
       ],
       "ball": {
-        "x": 824,
-        "y": 489,
+        "x": 825,
+        "y": 484,
+        "owner": "o3"
+      },
+      "lines": [
+        {
+          "type": "screen",
+          "sourceKey": "o5",
+          "targetKey": null,
+          "sourceDetached": false,
+          "manualCurve": true,
+          "isOption": false,
+          "simultaneousGroup": null,
+          "color": "#f97316",
+          "points": [
+            {
+              "x": 728,
+              "y": 416
+            },
+            {
+              "x": 730,
+              "y": 418
+            }
+          ],
+          "screenAngle": 90,
+          "screenAngleLocked": true
+        }
+      ],
+      "caption": "5 coloca pantalla para 3 sobre balón en ala derecha. 3 espera hasta que 5 esté establecido.",
+      "seconds": 0.7
+    },
+    {
+      "phaseStartVersion": 26,
+      "phaseOwnershipVersion": 26,
+      "players": [
+        {
+          "key": "o1",
+          "label": "1",
+          "team": "offense",
+          "x": 176,
+          "y": 296
+        },
+        {
+          "key": "o2",
+          "label": "2",
+          "team": "offense",
+          "x": 238,
+          "y": 465
+        },
+        {
+          "key": "o3",
+          "label": "3",
+          "team": "offense",
+          "x": 791,
+          "y": 480
+        },
+        {
+          "key": "o4",
+          "label": "4",
+          "team": "offense",
+          "x": 155,
+          "y": 170
+        },
+        {
+          "key": "o5",
+          "label": "5",
+          "team": "offense",
+          "x": 730,
+          "y": 418
+        }
+      ],
+      "ball": {
+        "x": 825,
+        "y": 484,
         "owner": "o3"
       },
       "lines": [
@@ -746,35 +1036,35 @@
           "color": "#172033",
           "points": [
             {
-              "x": 790,
+              "x": 791,
+              "y": 480
+            },
+            {
+              "x": 785,
               "y": 485
             },
             {
-              "x": 776,
-              "y": 456
-            },
-            {
-              "x": 771,
-              "y": 446
-            },
-            {
               "x": 740,
-              "y": 371
+              "y": 489
             },
             {
-              "x": 650,
-              "y": 323
+              "x": 665,
+              "y": 449
             },
             {
-              "x": 535,
-              "y": 312
+              "x": 609,
+              "y": 392
+            },
+            {
+              "x": 533,
+              "y": 318
             }
           ],
-          "timingWeight": 2
+          "timingWeight": 2.3
         }
       ],
-      "caption": "5 YA ESTÁ establecido. 3 ataca a partir de la pantalla pasando cerca y gira hacia el centro. 5 mantiene su posición hasta superar la pantalla; 3 conserva posesión.",
-      "seconds": 2.1
+      "caption": "3 usa 5 hombro con cadera y cambia dirección hacia el CENTRO de la pintura, sin atravesar a 5.",
+      "seconds": 2.2
     },
     {
       "phaseStartVersion": 26,
@@ -784,41 +1074,192 @@
           "key": "o1",
           "label": "1",
           "team": "offense",
-          "x": 66,
-          "y": 142
+          "x": 176,
+          "y": 296
         },
         {
           "key": "o2",
           "label": "2",
           "team": "offense",
-          "x": 225,
-          "y": 492
+          "x": 238,
+          "y": 465
         },
         {
           "key": "o3",
           "label": "3",
           "team": "offense",
-          "x": 535,
-          "y": 312
+          "x": 533,
+          "y": 318
         },
         {
           "key": "o4",
           "label": "4",
           "team": "offense",
-          "x": 413,
-          "y": 146
+          "x": 155,
+          "y": 170
         },
         {
           "key": "o5",
           "label": "5",
           "team": "offense",
-          "x": 710,
-          "y": 441
+          "x": 730,
+          "y": 418
         }
       ],
       "ball": {
-        "x": 569,
-        "y": 316,
+        "x": 567,
+        "y": 322,
+        "owner": "o3"
+      },
+      "lines": [
+        {
+          "type": "move",
+          "sourceKey": "o4",
+          "targetKey": null,
+          "sourceDetached": false,
+          "manualCurve": true,
+          "isOption": false,
+          "simultaneousGroup": "spacing",
+          "color": "#172033",
+          "points": [
+            {
+              "x": 155,
+              "y": 170
+            },
+            {
+              "x": 245,
+              "y": 153
+            },
+            {
+              "x": 338,
+              "y": 128
+            },
+            {
+              "x": 409,
+              "y": 130
+            }
+          ]
+        },
+        {
+          "type": "move",
+          "sourceKey": "o1",
+          "targetKey": null,
+          "sourceDetached": false,
+          "manualCurve": true,
+          "isOption": false,
+          "simultaneousGroup": "spacing",
+          "color": "#172033",
+          "points": [
+            {
+              "x": 176,
+              "y": 296
+            },
+            {
+              "x": 140,
+              "y": 247
+            },
+            {
+              "x": 75,
+              "y": 180
+            }
+          ]
+        }
+      ],
+      "caption": "4 llega a zona interior izquierda y 1 despeja el ala izquierda; 2 abierto y 5 a la derecha; balón sigue de 3.",
+      "seconds": 1.7
+    },
+    {
+      "phaseStartVersion": 26,
+      "phaseOwnershipVersion": 26,
+      "players": [
+        {
+          "key": "o1",
+          "label": "1",
+          "team": "offense",
+          "x": 75,
+          "y": 180
+        },
+        {
+          "key": "o2",
+          "label": "2",
+          "team": "offense",
+          "x": 238,
+          "y": 465
+        },
+        {
+          "key": "o3",
+          "label": "3",
+          "team": "offense",
+          "x": 533,
+          "y": 318
+        },
+        {
+          "key": "o4",
+          "label": "4",
+          "team": "offense",
+          "x": 409,
+          "y": 130
+        },
+        {
+          "key": "o5",
+          "label": "5",
+          "team": "offense",
+          "x": 730,
+          "y": 418
+        }
+      ],
+      "ball": {
+        "x": 567,
+        "y": 322,
+        "owner": "o3"
+      },
+      "lines": [],
+      "caption": "3 lee las opciones de pase. Las opciones son exclusivas de esta posesión y NO se ejecutan juntas.",
+      "seconds": 0.6
+    },
+    {
+      "phaseStartVersion": 26,
+      "phaseOwnershipVersion": 26,
+      "players": [
+        {
+          "key": "o1",
+          "label": "1",
+          "team": "offense",
+          "x": 75,
+          "y": 180
+        },
+        {
+          "key": "o2",
+          "label": "2",
+          "team": "offense",
+          "x": 238,
+          "y": 465
+        },
+        {
+          "key": "o3",
+          "label": "3",
+          "team": "offense",
+          "x": 533,
+          "y": 318
+        },
+        {
+          "key": "o4",
+          "label": "4",
+          "team": "offense",
+          "x": 409,
+          "y": 130
+        },
+        {
+          "key": "o5",
+          "label": "5",
+          "team": "offense",
+          "x": 730,
+          "y": 418
+        }
+      ],
+      "ball": {
+        "x": 567,
+        "y": 322,
         "owner": "o3"
       },
       "lines": [
@@ -833,22 +1274,22 @@
           "color": "#2563eb",
           "points": [
             {
-              "x": 535,
-              "y": 312
+              "x": 533,
+              "y": 318
             },
             {
-              "x": 480,
-              "y": 223
+              "x": 476,
+              "y": 214
             },
             {
-              "x": 413,
-              "y": 146
+              "x": 409,
+              "y": 130
             }
           ]
         }
       ],
-      "caption": "FINALIZACIÓN ALTERNATIVA: 3 encuentra el seal de 4 a la izquierda del aro.",
-      "seconds": 0.95
+      "caption": "OPCIÓN B: 3 encuentra a 4 en el interior izquierdo.",
+      "seconds": 1.4
     }
   ]
 }
