@@ -1,21 +1,21 @@
-const CACHE='courtplay-v96';
+const CACHE='courtplay-v97';
 const ASSETS=[
   './',
-  './index.html?v=96',
-  './v2.html?v=96',
+  './index.html?v=97',
+  './v2.html?v=97',
   './manifest-v43.json',
   './courtplay-icon-192-v43.png',
   './courtplay-icon-512-v43.png',
   './apple-touch-icon-v43.png',
-  './courtplay.css?v=96',
-  './courtplay-engine.js?v=96',
-  './courtplay-state.js?v=96',
-  './courtplay-render.js?v=96',
-  './courtplay-editor.js?v=96',
-  './courtplay-timeline.js?v=96',
-  './courtplay-cloud.js?v=96',
-  './courtplay-library.js?v=96',
-  './courtplay-export.js?v=96',
+  './courtplay.css?v=97',
+  './courtplay-engine.js?v=97',
+  './courtplay-state.js?v=97',
+  './courtplay-render.js?v=97',
+  './courtplay-editor.js?v=97',
+  './courtplay-timeline.js?v=97',
+  './courtplay-cloud.js?v=97',
+  './courtplay-library.js?v=97',
+  './courtplay-export.js?v=97',
   './plays/index.json'
 ];
 
@@ -73,7 +73,7 @@ self.addEventListener('fetch',e=>{
       }catch(err){
         const cache=await caches.open(CACHE);
         return (await cache.match(e.request)) ||
-               (await cache.match('./index.html?v=96')) ||
+               (await cache.match('./index.html?v=97')) ||
                new Response('CourtPlay no disponible sin conexión.',{status:503});
       }
     })());
