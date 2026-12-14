@@ -476,3 +476,19 @@ canvas#court{width:100%;height:auto;max-width:100%}
   .systemFolderTools button:first-child{grid-column:1/-1}
   .systemFolderCreate{grid-template-columns:1fr}
 }
+
+/* CourtPlay v97 — importación y revisión de la jugada */
+.importBtn{white-space:nowrap}
+.playbackSpeed{height:39px;border-radius:9px;border:1px solid #bed0e8;background:#fff;padding:0 8px;color:#082d72;font-weight:900}
+.importOverlay{position:fixed;inset:0;z-index:30000;background:rgba(5,19,46,.72);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.importPanel{width:min(680px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 80px rgba(0,0,0,.3)}
+.importPanel h2{font-size:23px;color:#082d72;margin:0 0 8px}.importPanel p{font-size:14px;line-height:1.55;color:#475569}
+.importFile,.importPaste{width:100%;margin:7px 0;border:1px solid #b5cae3;border-radius:10px;padding:12px;background:#fbfdff;color:#172033}
+.importPaste{min-height:90px;resize:vertical;font:13px/1.5 ui-monospace,Consolas,monospace}
+.importPanel button{border:1px solid #cbd5e1;border-radius:10px;padding:10px 13px;background:#f8fafc;color:#123b68;font-weight:800;min-height:43px}
+.importPanel button.importPrimary{background:#0b56bd;color:#fff;border-color:#0b56bd}
+.importPanel button:disabled{opacity:.45;cursor:not-allowed}
+.importReport{white-space:pre-wrap;overflow:auto;max-height:185px;margin:12px 0;padding:12px;border-radius:10px;background:#f1f5f9;color:#172033;font:13px/1.55 system-ui,sans-serif}
+.importNote{border-left:4px solid #f47a20;padding:7px 10px;background:#fff8ee}
+.importFooter{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:820px){.topbar .right .topbtn.importBtn{display:inline-flex!important;align-items:center}.importPanel{padding:15px}.importFooter button{flex:1 1 auto}.topbar .right{flex-wrap:wrap;justify-content:flex-end}}
