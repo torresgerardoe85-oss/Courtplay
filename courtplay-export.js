@@ -589,7 +589,7 @@ videoBtn.addEventListener('click',async()=>{
 });
 if('serviceWorker'in navigator)window.addEventListener('load',async()=>{
   try{
-    const reg=await navigator.serviceWorker.register('./sw.js?v=96');
+    const reg=await navigator.serviceWorker.register('./sw.js?v=97');
     await reg.update();
   }catch(e){}
 });
