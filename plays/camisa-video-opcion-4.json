@@ -7,7 +7,7 @@
     "fileName": "Camisa.mp4",
     "durationSeconds": 26.7,
     "conversionMethod": "manual basketball reconstruction + timing dependencies",
-    "reviewStatus": "reconstruction and independent slow motion reviewed; native CourtPlay QA pending"
+    "reviewStatus": "Continuity and basketball geometry checked; independent slow simulator reviewed; awaiting 0.5x native CourtPlay browser playback."
   },
   "categories": [
     "flow",
@@ -153,7 +153,7 @@
               "y": 255
             },
             {
-              "x": 409,
+              "x": 418,
               "y": 385
             },
             {
@@ -834,7 +834,7 @@
           "sourceDetached": false,
           "manualCurve": true,
           "isOption": false,
-          "simultaneousGroup": "clear_and_lift",
+          "simultaneousGroup": null,
           "color": "#172033",
           "points": [
             {
@@ -842,8 +842,12 @@
               "y": 335
             },
             {
-              "x": 175,
-              "y": 245
+              "x": 115,
+              "y": 330
+            },
+            {
+              "x": 95,
+              "y": 250
             },
             {
               "x": 155,
@@ -858,7 +862,7 @@
           "sourceDetached": false,
           "manualCurve": true,
           "isOption": false,
-          "simultaneousGroup": "clear_and_lift",
+          "simultaneousGroup": "lift_after_4",
           "color": "#172033",
           "points": [
             {
@@ -886,7 +890,7 @@
           "sourceDetached": false,
           "manualCurve": true,
           "isOption": false,
-          "simultaneousGroup": "clear_and_lift",
+          "simultaneousGroup": "lift_after_4",
           "color": "#172033",
           "points": [
             {
@@ -904,8 +908,8 @@
           ]
         }
       ],
-      "caption": "4 limpia hacia arriba a la izquierda; 2 levanta desde esquina a ala izquierda; 1 respeta calle separada.",
-      "seconds": 1.4
+      "caption": "14.2–16.6 s · PRIMERO 4 despeja por el exterior de 1; DESPUÉS 2 levanta desde esquina y 1 se reubica por una calle separada. Nunca mover a 4 y 1 al mismo tiempo por el mismo carril.",
+      "seconds": 2.4
     },
     {
       "phaseStartVersion": 26,
