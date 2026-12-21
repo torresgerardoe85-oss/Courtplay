@@ -261,7 +261,9 @@
     };
     const items=readLocal();items.unshift(record);writeLocal(items);
     syncRecord(id,'system-folder-create');
-    if(!silent)notify('Folder "'+clean+'" creado en Sistemas.');
+    if(!silent)notify(window.CourtPlayCloud?.isSignedIn?.()
+      ?'Folder "'+clean+'" creado. Comprueba el estado de Cloud para confirmar sincronización.'
+      :'Folder "'+clean+'" creado SOLO en este dispositivo. Inicia sesión y pulsa Sincronizar ahora.');
     return id;
   }
 
@@ -480,10 +482,10 @@
           notify('Cambio guardado localmente. La carpeta se sincronizará automáticamente.','error');
         }
       }else{
-        notify(enabled?'Añadida a Para practicar.':'Quitada de Para practicar.');
+        notify('Cambio guardado en este dispositivo; inicia sesión en CourtPlay Cloud y sincroniza para verlo en el otro.');
       }
     }else{
-      notify(enabled?'Añadida a Para practicar.':'Quitada de Para practicar.');
+      notify('Cambio guardado localmente; Cloud no está disponible ahora mismo.');
     }
     renderLibraryContents();
   }
@@ -647,12 +649,21 @@
           notify('Sin internet. Tus cambios quedan guardados y se sincronizarán cuando vuelva la conexión.');
         }else{
           const queued=await window.CourtPlayCloud.flushOutbox({reason:'manual'});
+          if(queued?.error)throw queued.error;
+          if(queued?.busy){
+            notify('La sincronización ya está en curso. Comprueba el estado de Cloud nuevamente.');
+            return;
+          }
+          if(queued?.pending>0||window.CourtPlayCloud.pendingCount()>0){
+            notify('Todavía hay cambios pendientes. No se confirmó la sincronización.','error');
+            return;
+          }
           const merged=await window.CourtPlayCloud.syncLocalToCloud();
           const changed=(queued?.uploaded||0)+(queued?.pulled||0)+(merged?.uploaded||0)+(merged?.pulled||0);
-          notify(changed?'Sincronización completada.':'Mi Biblioteca ya está sincronizada.');
+          notify(changed?'Sincronización verificada con Cloud.':'Nube consultada correctamente; no hubo cambios nuevos.');
         }
       }catch(e){
-        notify('No pude completar la sincronización. Tus copias locales siguen guardadas.','error');
+        notify('Falló la sincronización: '+(window.CourtPlayCloud?.friendlyError?.(e)||'error desconocido')+'. Tus jugadas locales permanecen guardadas.','error');
       }finally{
         syncNow.disabled=false;syncNow.textContent='☁ Sincronizar ahora';
         renderLibraryContents();
@@ -1040,7 +1051,10 @@
               renderLibraryContents();
             }
           })
-          .catch(()=>{libraryCloudSyncing=false;});
+          .catch(e=>{
+            libraryCloudSyncing=false;
+            setStatus('CourtPlay Cloud no pudo actualizar la biblioteca: '+(window.CourtPlayCloud?.friendlyError?.(e)||'error de conexión')+'. Las copias locales están intactas.');
+          });
       }
     }else{
       if(auth)auth.innerHTML='<div class="libraryMessage">Cloud no disponible; usando almacenamiento local.</div>';
