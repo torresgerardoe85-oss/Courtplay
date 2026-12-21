@@ -1044,7 +1044,7 @@
       withTimeout(window.CourtPlayCloud.renderAuth(auth,()=>renderLibraryContents()),5000,null).catch(()=>{});
       if(window.CourtPlayCloud.isSignedIn?.()&&navigator.onLine!==false&&!libraryCloudSyncing){
         libraryCloudSyncing=true;
-        withTimeout(window.CourtPlayCloud.syncLocalToCloud(),6500,null)
+        withTimeout(window.CourtPlayCloud.pullUpdatesOnly(),6500,null)
           .then(result=>{
             libraryCloudSyncing=false;
             if(result&&(result.uploaded||result.pulled)&&document.getElementById('courtplayLibraryPanel')){
