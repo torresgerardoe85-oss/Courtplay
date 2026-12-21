@@ -283,6 +283,37 @@
     return {uploaded,pulled};
   }
 
+  // Safe background refresh: NEVER re-upload old phone/iPad copies automatically.
+  // A real local edit is uploaded through its explicit outbox entry instead.
+  async function pullUpdatesOnly(){
+    await ensureReady();
+    if(!isSignedIn()||navigator.onLine===false)return {pulled:0};
+    const remote=await listPlays(),local=readLocal(),outbox=readOutbox();
+    const unsent=new Set([...(outbox.upserts||[]),...(outbox.deletes||[])]);
+    const index=new Map(local.map((item,i)=>[item.id,i]));
+    let pulled=0;
+    for(const r of remote){
+      const id=r.library_id;
+      if(!id||unsent.has(id))continue;
+      const at=index.get(id);
+      if(at===undefined){
+        index.set(id,local.length);
+        local.push({id,name:r.name||'Jugada',updatedAt:r.updated_at,play:JSON.parse(JSON.stringify(r.play))});
+        pulled++;
+      }else{
+        const old=local[at],remoteMs=Date.parse(r.updated_at||0)||0,localMs=Date.parse(old.updatedAt||old.play?.savedAt||0)||0;
+        if(remoteMs>localMs){
+          local[at]={...old,name:r.name||old.name,updatedAt:r.updated_at,play:JSON.parse(JSON.stringify(r.play))};
+          pulled++;
+        }
+      }
+    }
+    if(pulled)writeLocal(local);
+    setSyncHealth();
+    if(pulled)document.dispatchEvent(new CustomEvent('courtplay:cloud-sync-end',{detail:{uploaded:0,deleted:0,pulled,pending:pendingCount(),error:null}}));
+    return {pulled};
+  }
+
   async function flushOutbox({reason='auto'}={}){
     if(flushing)return {busy:true,pending:pendingCount()};
     await ensureReady();
@@ -383,7 +414,10 @@
     });
     setInterval(()=>{
       if(document.visibilityState==='visible'&&navigator.onLine!==false&&isSignedIn()){
-        flushOutbox({reason:'interval'}).catch(e=>setSyncHealth(e));
+        const task=pendingCount()>0
+          ?flushOutbox({reason:'interval'})
+          :pullUpdatesOnly();
+        task.catch(e=>setSyncHealth(e));
       }
     },60000);
   }
@@ -454,7 +488,7 @@
 
   window.CourtPlayCloud={
     ensureReady,user,isSignedIn,signIn,signUp,signOut,listPlays,savePlay,deletePlay,syncLocalToCloud,
-    queueUpsert,queueDelete,queueRemoteHide,listHiddenRemoteSlugs,hideRemotePlay,pendingCount,flushOutbox,getSyncHealth,renderAuth,friendlyError
+    queueUpsert,queueDelete,queueRemoteHide,listHiddenRemoteSlugs,hideRemotePlay,pendingCount,flushOutbox,pullUpdatesOnly,getSyncHealth,renderAuth,friendlyError
   };
   installAutoSync();
   ensureReady().then(async()=>{
