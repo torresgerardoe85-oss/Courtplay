@@ -6,10 +6,24 @@
   const TABLE='courtplay_plays';
   const LOCAL_KEY='courtplay_my_library_v1';
   const OUTBOX_KEY='courtplay_cloud_outbox_v1';
+  const SYNC_HEALTH_KEY='courtplay_cloud_sync_health_v1';
   const HIDDEN_REMOTE_TABLE='courtplay_hidden_remote_plays';
   const HIDDEN_REMOTE_KEY='courtplay_hidden_remote_v1';
 
   let client=null,session=null,ready=false,flushing=false,sdkPromise=null;
+  function getSyncHealth(){
+    try{return JSON.parse(localStorage.getItem(SYNC_HEALTH_KEY)||'{}')||{};}
+    catch(e){return{};}
+  }
+  function setSyncHealth(error=null){
+    const last=getSyncHealth();
+    const health=error
+      ?{...last,error:String(error.message||error).slice(0,240)}
+      :{lastSuccess:new Date().toISOString(),error:null};
+    try{localStorage.setItem(SYNC_HEALTH_KEY,JSON.stringify(health));}catch(e){}
+    return health;
+  }
+
 
   function ensureSdk(){
     if(window.supabase&&typeof window.supabase.createClient==='function')return Promise.resolve(true);
@@ -265,6 +279,7 @@
       pulled++;
     }
     writeLocal(local);
+    setSyncHealth(); // A successful server round-trip, even when no records changed.
     return {uploaded,pulled};
   }
 
@@ -347,9 +362,10 @@
         uploaded+=merged.uploaded||0;
         pulled+=merged.pulled||0;
       }
+      if(error)setSyncHealth(error);
       return {uploaded,deleted,pulled,pending:pendingCount(),error};
     }catch(e){
-      error=e;
+      error=e;setSyncHealth(e);
       return {uploaded,deleted,pulled,pending:pendingCount(),error:e};
     }finally{
       flushing=false;
@@ -366,10 +382,10 @@
       if(navigator.onLine!==false)flushOutbox({reason:'pageshow'}).catch(()=>{});
     });
     setInterval(()=>{
-      if(document.visibilityState==='visible'&&navigator.onLine!==false&&pendingCount()>0){
-        flushOutbox({reason:'interval'}).catch(()=>{});
+      if(document.visibilityState==='visible'&&navigator.onLine!==false&&isSignedIn()){
+        flushOutbox({reason:'interval'}).catch(e=>setSyncHealth(e));
       }
-    },30000);
+    },60000);
   }
 
   function friendlyError(error){
@@ -388,12 +404,16 @@
     if(isSignedIn()){
       const info=document.createElement('div');info.className='cloudAuthInfo';
       const strong=document.createElement('strong');
-      const pending=pendingCount(),offline=navigator.onLine===false;
+      const pending=pendingCount(),offline=navigator.onLine===false,health=getSyncHealth();
       if(offline)strong.textContent='☁ Sin conexión · guardando en este dispositivo';
+      else if(health.error)strong.textContent='⚠ No se confirmó la última sincronización';
       else if(pending)strong.textContent='☁ '+pending+' cambio'+(pending===1?'':'s')+' pendiente'+(pending===1?'':'s')+' de sincronizar';
-      else strong.textContent='☁ Mi Biblioteca está sincronizada';
+      else if(health.lastSuccess)strong.textContent='☁ Nube comprobada · '+new Date(health.lastSuccess).toLocaleString();
+      else strong.textContent='☁ Nube sin verificar todavía · pulsa Sincronizar ahora';
       const small=document.createElement('small');
-      small.textContent=(user().email||'Cuenta CourtPlay')+(offline?' · Se sincronizará al volver el internet':'');
+      small.textContent=(user().email||'Cuenta CourtPlay')+(offline?' · Sincroniza al recuperar internet':'')+
+        (health.error?' · Error: '+health.error:'')+
+        (pending?' · '+pending+' pendiente(s)':'');
       info.append(strong,small);
       const logout=document.createElement('button');logout.type='button';logout.className='cloudAuthSecondary';logout.textContent='Cerrar sesión';
       logout.addEventListener('click',async()=>{
@@ -434,7 +454,7 @@
 
   window.CourtPlayCloud={
     ensureReady,user,isSignedIn,signIn,signUp,signOut,listPlays,savePlay,deletePlay,syncLocalToCloud,
-    queueUpsert,queueDelete,queueRemoteHide,listHiddenRemoteSlugs,hideRemotePlay,pendingCount,flushOutbox,renderAuth,friendlyError
+    queueUpsert,queueDelete,queueRemoteHide,listHiddenRemoteSlugs,hideRemotePlay,pendingCount,flushOutbox,getSyncHealth,renderAuth,friendlyError
   };
   installAutoSync();
   ensureReady().then(async()=>{
