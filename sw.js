@@ -1,4 +1,4 @@
-const CACHE='courtplay-v99';
+const CACHE='courtplay-v100';
 const ASSETS=[
   './',
   './index.html?v=99',
@@ -13,7 +13,7 @@ const ASSETS=[
   './courtplay-render.js?v=99',
   './courtplay-editor.js?v=99',
   './courtplay-timeline.js?v=99',
-  './courtplay-cloud.js?v=99',
+  './courtplay-cloud.js?v=100',
   './courtplay-library.js?v=99',
   './courtplay-export.js?v=99',
   './plays/index.json'
