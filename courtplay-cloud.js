@@ -40,6 +40,68 @@
     return sdkPromise;
   }
 
+
+  function showPasswordRecovery(){
+    if(document.getElementById('courtplayRecoveryDialog'))return;
+    const overlay=document.createElement('div');
+    overlay.id='courtplayRecoveryDialog';
+    overlay.setAttribute('role','dialog');
+    overlay.setAttribute('aria-modal','true');
+    overlay.setAttribute('aria-labelledby','courtplayRecoveryTitle');
+    Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'2147483647',background:'rgba(4,18,45,.76)',display:'flex',alignItems:'center',justifyContent:'center',padding:'20px'});
+    const panel=document.createElement('form');
+    Object.assign(panel.style,{background:'#fff',color:'#102d59',borderRadius:'18px',padding:'24px',width:'min(100%, 420px)',boxSizing:'border-box',display:'grid',gap:'14px',boxShadow:'0 10px 40px #0005'});
+    const heading=document.createElement('h2');heading.id='courtplayRecoveryTitle';heading.textContent='Crea una contraseña nueva';heading.style.margin='0';
+    const info=document.createElement('p');info.textContent='Escribe tu nueva contraseña dos veces.';info.style.margin='0';
+    const first=document.createElement('input');first.type='password';first.autocomplete='new-password';first.placeholder='Contraseña nueva';first.required=true;first.minLength=6;
+    const second=document.createElement('input');second.type='password';second.autocomplete='new-password';second.placeholder='Repite la contraseña';second.required=true;second.minLength=6;
+    for(const input of [first,second])Object.assign(input.style,{fontSize:'16px',padding:'12px',border:'1px solid #9bb4d8',borderRadius:'10px'});
+    const status=document.createElement('p');status.setAttribute('role','status');status.style.margin='0';
+    const submit=document.createElement('button');submit.type='submit';submit.textContent='Guardar contraseña';
+    Object.assign(submit.style,{padding:'12px',border:'0',borderRadius:'10px',background:'#1154b8',color:'#fff',fontSize:'16px',fontWeight:'bold',cursor:'pointer'});
+    panel.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(first.value!==second.value){status.textContent='Las contraseñas no coinciden.';return;}
+      submit.disabled=true;status.textContent='Guardando…';
+      try{
+        const {error}=await client.auth.updateUser({password:first.value});
+        if(error)throw error;
+        first.value='';second.value='';
+        panel.replaceChildren(heading,info,status,submit);
+        heading.textContent='Contraseña actualizada';
+        info.textContent='Ya puedes usar tu nueva contraseña para entrar en tus dispositivos.';
+        status.textContent='';submit.type='button';submit.textContent='Continuar';submit.disabled=false;
+        submit.onclick=()=>overlay.remove();
+      }catch(error){status.textContent=friendlyError(error);submit.disabled=false;}
+    });
+    panel.append(heading,info,first,second,status,submit);
+    overlay.append(panel);
+    document.body.append(overlay);
+    first.focus();
+  }
+
+  async function sendPasswordRecovery(email){
+    if(!email)throw new Error('Escribe tu correo electrónico primero.');
+    if(!await ensureReady()||!client)throw new Error('No se pudo conectar. Verifica tu conexión e intenta nuevamente.');
+    const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://torresgerardoe85-oss.github.io/Courtplay/v2.html?v=45'});
+    if(error)throw error;
+  }
+
+  function recoveryButton(emailProvider,status){
+    const button=document.createElement('button');button.type='button';button.className='cloudAuthSecondary';button.textContent='Recuperar contraseña';
+    button.addEventListener('click',async()=>{
+      const email=String(emailProvider()||'').trim();
+      if(!email){status.textContent='Escribe tu correo electrónico primero.';return;}
+      button.disabled=true;status.textContent='Enviando…';
+      try{
+        await sendPasswordRecovery(email);
+        status.textContent='Si existe una cuenta con ese correo, recibirás un enlace para cambiar la contraseña. Revisa también correo no deseado.';
+      }catch(error){status.textContent=friendlyError(error);}
+      finally{button.disabled=false;}
+    });
+    return button;
+  }
+
   function init(){
     if(client)return client;
     if(!window.supabase||typeof window.supabase.createClient!=='function')return null;
@@ -48,6 +110,7 @@
     });
     client.auth.onAuthStateChange((_event,next)=>{
       session=next;
+      if(_event==='PASSWORD_RECOVERY')setTimeout(showPasswordRecovery,0);
       document.dispatchEvent(new CustomEvent('courtplay:cloud-auth-changed'));
       if(session&&navigator.onLine!==false){
         setTimeout(()=>flushOutbox({reason:'auth-change'}).catch(()=>{}),0);
@@ -453,7 +516,9 @@
       logout.addEventListener('click',async()=>{
         try{await signOut();if(onChanged)onChanged();}catch(e){alert(friendlyError(e));}
       });
-      box.append(info,logout);
+      const recoveryStatus=document.createElement('div');recoveryStatus.className='cloudAuthStatus';recoveryStatus.setAttribute('role','status');
+      const recovery=recoveryButton(()=>user()?.email,recoveryStatus);
+      box.append(info,logout,recovery,recoveryStatus);
     }else{
       const title=document.createElement('strong');title.textContent='☁ Sincroniza Mi Biblioteca';
       const note=document.createElement('small');note.textContent='Usa la misma cuenta en iPad, PC y teléfono.';
@@ -481,7 +546,9 @@
       login.addEventListener('click',()=>run('login'));
       signup.addEventListener('click',()=>run('signup'));
       buttons.append(login,signup);
-      box.append(title,note,email,password,buttons,status);
+      const recovery=recoveryButton(()=>email.value,status);
+      status.setAttribute('role','status');
+      box.append(title,note,email,password,buttons,recovery,status);
     }
     container.append(box);
   }
