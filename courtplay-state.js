@@ -50,6 +50,38 @@ try{
 }catch(e){}
 playNameEl.value=data.name||'Mi primera jugada';
 
+const GT_SIGNATURE_KEY='courtplay_signature_visible_v1';
+let gtSignatureVisible=true;
+try{gtSignatureVisible=localStorage.getItem(GT_SIGNATURE_KEY)!=='false';}catch(e){}
+const gtSignatureToggle=document.getElementById('gtSignatureToggle');
+function updateGtSignatureToggle(){
+  if(!gtSignatureToggle)return;
+  gtSignatureToggle.textContent=gtSignatureVisible?'Ocultar firma GT':'Mostrar firma GT';
+  gtSignatureToggle.setAttribute('aria-pressed',String(gtSignatureVisible));
+}
+if(gtSignatureToggle){
+  updateGtSignatureToggle();
+  gtSignatureToggle.addEventListener('click',()=>{
+    gtSignatureVisible=!gtSignatureVisible;
+    try{localStorage.setItem(GT_SIGNATURE_KEY,String(gtSignatureVisible));}catch(e){}
+    updateGtSignatureToggle();
+    render();
+  });
+}
+function drawGtSignature(c){
+  if(!gtSignatureVisible)return;
+  c.save();
+  c.globalAlpha=.72;
+  c.textAlign='right';c.textBaseline='alphabetic';
+  c.fillStyle='#102b4b';c.font='900 36px system-ui, sans-serif';
+  c.fillText('GT',938,760);
+  c.strokeStyle='#dc711e';c.lineWidth=3;
+  c.beginPath();c.moveTo(885,768);c.lineTo(938,768);c.stroke();
+  c.font='600 11px system-ui, sans-serif';
+  c.fillText('by Gerardo “Bampi” Torres',938,784);
+  c.restore();
+}
+
 function drawCourt(c=ctx,width=W,height=H){
   const sx=width/W,sy=height/H;c.save();c.scale(sx,sy);
   c.fillStyle='#dfb36d';c.fillRect(0,0,W,H);
@@ -69,6 +101,7 @@ function drawCourt(c=ctx,width=W,height=H){
   c.beginPath();c.moveTo(cornerL,top);c.lineTo(cornerL,joinY);c.moveTo(cornerR,top);c.lineTo(cornerR,joinY);c.stroke();
   c.beginPath();c.arc(cx,hoopY,threeR,aR,aL);c.stroke();
   [190,245,300].forEach(y=>{c.beginPath();c.moveTo(laneL-17,y);c.lineTo(laneL,y);c.moveTo(laneR,y);c.lineTo(laneR+17,y);c.stroke();});
+  drawGtSignature(c);
   c.restore();
 }
 function pathPoints(l){if(!Array.isArray(l.points)||l.points.length<2)l.points=[{x:300,y:300},{x:500,y:300}];return l.points}
