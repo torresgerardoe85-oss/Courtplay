@@ -11,25 +11,25 @@
 <link rel="icon" href="courtplay-icon-192-v43.png" type="image/png" />
 <title>CourtPlay — Play Builder</title>
 <link rel="manifest" href="manifest-v43.json?v=99" />
-<link rel="stylesheet" href="courtplay.css?v=99" />
+<link rel="stylesheet" href="courtplay.css?v=101" />
 </head>
 
 <body>
-<div id="courtplayBuildBadge" class="courtplayBuildBadge" aria-label="Versión de CourtPlay">CourtPlay v99</div>
+<div id="courtplayBuildBadge" class="courtplayBuildBadge" aria-label="Versión de CourtPlay">CourtPlay v101</div>
 <div class="shell">
   <header class="topbar">
     <div class="left">
       <button class="topbtn" id="playBtn">▶ Animación</button>
       <input id="playName" class="playNameTop" value="Mi primera jugada" aria-label="Nombre de la jugada" />
     </div>
-    <div class="centerTitle">CourtPlay · Play Builder · v99</div>
+    <div class="centerTitle">CourtPlay · Play Builder · v101</div>
     <div class="right">
       <button class="topbtn orange" id="newPlayBtn">＋ Nueva jugada</button>
       <button class="topbtn libraryBtn" id="libraryBtn">📚 Biblioteca</button>
       <button class="topbtn" id="pngBtn">PNG</button>
       <button class="topbtn" id="pdfBtn">PDF</button>
       <button class="topbtn" id="videoBtn">Video</button>
-      <button class="topbtn solid" id="saveBtn">▣ Guardar v99</button>
+      <button class="topbtn solid" id="saveBtn">▣ Guardar v101</button>
     </div>
   </header>
 
@@ -48,6 +48,7 @@
     </aside>
 
     <section class="stage">
+      <div class="courtSignatureTools"><button type="button" id="gtSignatureToggle" class="courtSignatureToggle" aria-pressed="true">Ocultar firma GT</button></div>
       <div class="courtWrap"><canvas id="court" width="1000" height="860"></canvas></div>
       <div class="playbackBar" id="playbackBar" aria-label="Controles de animación">
         <button type="button" class="playbackBtn primary" id="playbackPlayBtn" aria-label="Reproducir o pausar">▶</button>
@@ -143,7 +144,7 @@
 </div>
 
 <script src="courtplay-engine.js?v=99"></script>
-<script src="courtplay-state.js?v=99"></script>
+<script src="courtplay-state.js?v=101"></script>
 <script src="courtplay-render.js?v=99"></script>
 <script src="courtplay-editor.js?v=99"></script>
 <script src="courtplay-timeline.js?v=99"></script>
